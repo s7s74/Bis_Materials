@@ -27,28 +27,28 @@ jobs:
           enablement: true
       - name: Download site bundle
         run: |
-          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/2400823807398402/wyuhx1dwd5zbd746le003i3d/part-00"
-          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1495057943696331/29458907057123186/91a2wja9j9m2zigujvimhw3c/part-01"
-          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1495057943696331/1179259671138389/3rif8q78010f3d12ru8pwgl8/part-02"
-          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1495057943696331/1790336288710156/hy1frft9yp5gwqa2htvgn7md/part-03"
-          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1495057943696331/1219900177278890/nowc2khtoekton8ohy4ins42/part-04"
-          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1495057943696331/2689439588176399/f2ayeol2gyd4d6nrkh7x9b3e/part-05"
-          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1495057943696331/1668233422016938/t8oyp54lfmtt99p9qlavuf2a/part-06"
-          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1495057943696331/1159013000307044/evfkigxb6ti1yjzloh18e6nb/part-07"
-          curl -fL --retry 3 -o part-08 "https://muse.ai/files/1495057943696331/1955994538724437/t76nmwwn14ds10vsrqd6zbem/part-08"
-          curl -fL --retry 3 -o part-09 "https://muse.ai/files/1495057943696331/30389277184003054/w51n1fgnma2nlbr6lcf4lz10/part-09"
-          curl -fL --retry 3 -o part-10 "https://muse.ai/files/1495057943696331/1934371344599257/my3d8yag6xnuvkhoctsdhvc6/part-10"
-          curl -fL --retry 3 -o part-11 "https://muse.ai/files/1495057943696331/929974286806140/u2r9oa9qmblm5j0nyvx42jov/part-11"
-          curl -fL --retry 3 -o part-12 "https://muse.ai/files/1495057943696331/1167579769399868/w45hk4c697gfthjqb33el024/part-12"
-          curl -fL --retry 3 -o part-13 "https://muse.ai/files/1495057943696331/1107881915598889/bybym05tzxxei2eaay6i3rnf/part-13"
-          curl -fL --retry 3 -o part-14 "https://muse.ai/files/1495057943696331/1177637288391638/a4ctjbajmbtl1eswnvt4wmgc/part-14"
-          curl -fL --retry 3 -o part-15 "https://muse.ai/files/1495057943696331/1150566064436247/f90u29rryxgn6zhcl1ezy59i/part-15"
-          curl -fL --retry 3 -o part-16 "https://muse.ai/files/1495057943696331/1463911612122585/4jpvap7tul4ayvftqppj68ug/part-16"
-          curl -fL --retry 3 -o part-17 "https://muse.ai/files/1495057943696331/2766299893798949/owuce6zshicd9obpxrfuepxw/part-17"
-          curl -fL --retry 3 -o part-18 "https://muse.ai/files/1495057943696331/3235684259958035/przoq3ipmorlw5jbkgsjuw9b/part-18"
-          curl -fL --retry 3 -o part-19 "https://muse.ai/files/1495057943696331/1150025637812606/s9oghtkeovy1wo7qna04lczn/part-19"
+          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/2449305408808841/5uzjn8s9ju4wvlrgxseidwh9/part-00"
+          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1495057943696331/1805146560587572/7eyx4r3p9clkmujiyngyicxd/part-01"
+          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1495057943696331/1901166794571392/avblazy5thuxv8ov4nns0mc7/part-02"
+          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1495057943696331/1872108717141165/rj6dxsmnv7we79zdm4v54khe/part-03"
+          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1495057943696331/1728164862002741/xupe3pp6tnvcc282oeftojg8/part-04"
+          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1495057943696331/1550334450485429/5ulb90fjqpnp9r0td6ijq9h6/part-05"
+          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1495057943696331/2724158481353073/ts4yelu6lpfwgqq3yueuph2n/part-06"
+          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1495057943696331/1955324722515835/rumw0877t8tl5dxzvh77g0uc/part-07"
+          curl -fL --retry 3 -o part-08 "https://muse.ai/files/1495057943696331/1470056331912212/w968jduxe5mem916x2gc826a/part-08"
+          curl -fL --retry 3 -o part-09 "https://muse.ai/files/1495057943696331/1742280104134566/10h33aw34bc3gb0xsgs0flqj/part-09"
+          curl -fL --retry 3 -o part-10 "https://muse.ai/files/1495057943696331/1163827509950948/n6eoaklquah3ixi6iny1r6ay/part-10"
+          curl -fL --retry 3 -o part-11 "https://muse.ai/files/1495057943696331/1905267847168300/y0wtas4fqzd2jm07whcj5kdu/part-11"
+          curl -fL --retry 3 -o part-12 "https://muse.ai/files/1495057943696331/1878294416833747/2thh3ecdxkdwe0n01apcsz56/part-12"
+          curl -fL --retry 3 -o part-13 "https://muse.ai/files/1495057943696331/1481369763497794/87h7iaopzljmt2tdxlcpmhno/part-13"
+          curl -fL --retry 3 -o part-14 "https://muse.ai/files/1495057943696331/1145083521475987/qphxybckamfgrttoig6qgbwk/part-14"
+          curl -fL --retry 3 -o part-15 "https://muse.ai/files/1495057943696331/3506399329539832/ynzpk19sv3oh44j4nhht45x7/part-15"
+          curl -fL --retry 3 -o part-16 "https://muse.ai/files/1495057943696331/999711859571886/50lomxhao4qv6et9x2cekplx/part-16"
+          curl -fL --retry 3 -o part-17 "https://muse.ai/files/1495057943696331/1508826658052172/ml74umpod0a5zdjrx7fkyk3b/part-17"
+          curl -fL --retry 3 -o part-18 "https://muse.ai/files/1495057943696331/3046771575662754/gi7qce5byoo71bruaejq6c02/part-18"
+          curl -fL --retry 3 -o part-19 "https://muse.ai/files/1495057943696331/1743036007509504/svfce5382xcaz32tte0bdd5j/part-19"
           cat part-* > site.zip
-          echo "4e8f12c72e76c37c4f50120b42d342db135b1308f3d397956ed191a23a8f5fd3  site.zip" | sha256sum -c -
+          echo "06ae5ac1e114b0609a3b849e90c3bb1561f38154ecabedf80389e959d774c451  site.zip" | sha256sum -c -
           mkdir site
           unzip -q site.zip -d site
       - name: Upload Pages artifact
