@@ -56,6 +56,7 @@ jobs:
           sparse-checkout: |
             update-overlay-2026-12-20.zip
             cost-examnight-overlay-2026-12-20.zip
+            mis-exam-mode/Quiz_MIS_Full.html
           sparse-checkout-cone-mode: false
           clean: false
       - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
@@ -77,6 +78,11 @@ jobs:
           test -f site/pages/d4b87d987ecd/p001.webp
           test -f site/pages/d4b87d987ecd/p033.webp
           grep -q "موريارتي المساعد الذكي" site/index.html
+      - name: Apply MIS exam mode (2026-12-20)
+        run: |
+          cp mis-exam-mode/Quiz_MIS_Full.html site/exams/mis/Quiz_MIS_Full.html
+          grep -q "function examPick" site/exams/mis/Quiz_MIS_Full.html
+          grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 مصطلح علمي" site/exams/mis/Quiz_MIS_Full.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
