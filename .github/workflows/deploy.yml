@@ -58,6 +58,7 @@ jobs:
             cost-examnight-overlay-2026-12-20.zip
             mis-exam-mode/Quiz_MIS_Full.html
             sad-exam-mode/Quiz_SAD_Full.html
+            mobile-fixes-overlay-2026-12-20.zip
           sparse-checkout-cone-mode: false
           clean: false
       - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
@@ -81,15 +82,24 @@ jobs:
           grep -q "موريارتي المساعد الذكي" site/index.html
       - name: Apply MIS exam mode (2026-12-20)
         run: |
-          mkdir -p site/exams/mis && cp mis-exam-mode/Quiz_MIS_Full.html site/exams/mis/Quiz_MIS_Full.html
+          mkdir -p site/exams/mis
+          cp mis-exam-mode/Quiz_MIS_Full.html site/exams/mis/Quiz_MIS_Full.html
           grep -q "function examPick" site/exams/mis/Quiz_MIS_Full.html
           grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 مصطلح علمي" site/exams/mis/Quiz_MIS_Full.html
       - name: Apply SAD exam mode (2026-12-20)
         run: |
-          mkdir -p site/exams/sad && cp sad-exam-mode/Quiz_SAD_Full.html site/exams/sad/Quiz_SAD_Full.html
+          mkdir -p site/exams/sad
+          cp sad-exam-mode/Quiz_SAD_Full.html site/exams/sad/Quiz_SAD_Full.html
           grep -q "function examPick" site/exams/sad/Quiz_SAD_Full.html
           grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة" site/exams/sad/Quiz_SAD_Full.html
           grep -q "إظهار الإجابة" site/exams/sad/Quiz_SAD_Full.html
+      - name: Apply mobile fixes overlay (2026-12-20)
+        run: |
+          echo "bf875a8f44c8a7857288c141fe46400a60b552ad3dd221f868afd195122a477b  mobile-fixes-overlay-2026-12-20.zip" | sha256sum -c -
+          unzip -q -o mobile-fixes-overlay-2026-12-20.zip -d site
+          grep -q "hero-visual{order:2" site/_next/static/chunks/1cxqjebau8b4o.css
+          grep -q "en-grid{grid-template-columns:1fr" site/_next/static/chunks/1cxqjebau8b4o.css
+          grep -q "bis-shell-v10" site/sw.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
