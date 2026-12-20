@@ -1,0 +1,86 @@
+name: Deploy BIS Materials
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Download site bundle
+        run: |
+          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1164746179375446/ps1ac3nrwz86w7wm6rv201fj/part-00"
+          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1495057943696331/1169452365944764/1zq1en0qm2086ah1g265ehtr/part-01"
+          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1495057943696331/1149110374669416/naimksfuz3fgde59jati8hh0/part-02"
+          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1495057943696331/2423992751719535/90ojsbdvxl7htikq7leewx9s/part-03"
+          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1495057943696331/1531018342283848/zvpefaa5ghnk36vf08j5vk3b/part-04"
+          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1495057943696331/1498846869115036/41sx5hbs1mf9ereikie26gg9/part-05"
+          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1495057943696331/1714652576704595/cj1dp4b12jsfx16szzk9tcc2/part-06"
+          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1495057943696331/1169302352623847/wpuiuvq070k8ww07fvf9lfhw/part-07"
+          curl -fL --retry 3 -o part-08 "https://muse.ai/files/1495057943696331/1132747179767217/y4dzlp9gtalnfzniaxytiiel/part-08"
+          curl -fL --retry 3 -o part-09 "https://muse.ai/files/1495057943696331/1163761096296125/iepuocfna2m4aw1heoozt4rx/part-09"
+          curl -fL --retry 3 -o part-10 "https://muse.ai/files/1495057943696331/1499245028978178/ch1wmjlw2ti8ko5b4sw2md3a/part-10"
+          curl -fL --retry 3 -o part-11 "https://muse.ai/files/1495057943696331/1885144042833344/th1vkch79fkggl38v2jst6d8/part-11"
+          curl -fL --retry 3 -o part-12 "https://muse.ai/files/1495057943696331/2079847486320786/3jztr4bldq99qxqdq5zj9rsc/part-12"
+          curl -fL --retry 3 -o part-13 "https://muse.ai/files/1495057943696331/1243926277962612/9tsqzovea4ir926n2152iut1/part-13"
+          curl -fL --retry 3 -o part-14 "https://muse.ai/files/1495057943696331/1166242079384374/einvf5lpkqjsh2tvbknajefi/part-14"
+          curl -fL --retry 3 -o part-15 "https://muse.ai/files/1495057943696331/2136263630350243/zsgg4og7ubq2gp5sjhr3ta77/part-15"
+          curl -fL --retry 3 -o part-16 "https://muse.ai/files/1495057943696331/2460471044780812/6hstnb3c185oooy17joaw0fm/part-16"
+          curl -fL --retry 3 -o part-17 "https://muse.ai/files/1495057943696331/1495475342078793/10ij7uzddzbqldo6kbzfb5eq/part-17"
+          curl -fL --retry 3 -o part-18 "https://muse.ai/files/1495057943696331/1880700413276699/q0ot6ggoyobu8t18296gmtll/part-18"
+          cat part-* > site.zip
+          echo "0769eb725f9ac150dde4b5636643862abf8888eabb9f757bd639d1ccc738a152  site.zip" | sha256sum -c -
+          mkdir site
+          unzip -q site.zip -d site
+      - name: Checkout update overlay
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            update-overlay-2026-12-20.zip
+            cost-examnight-overlay-2026-12-20.zip
+          sparse-checkout-cone-mode: false
+          clean: false
+      - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
+        run: |
+          echo "4c14b9d6cc4ca791899425539389bf92555b36eddfe4601b845828b215735529  update-overlay-2026-12-20.zip" | sha256sum -c -
+          unzip -q -o update-overlay-2026-12-20.zip -d site
+          grep -q "موريارتي المساعد الذكي" site/index.html
+          grep -q "Inst Sec 10.pdf" site/subject/financial-institutions/index.html
+          test -f "site/files/Hidden/Institutions/Inst Sec 8/Inst Sec 8.pdf"
+          test -f "site/files/Hidden/Institutions/Inst Sec 9/Inst Sec 9.pdf"
+          test -f "site/files/Hidden/Institutions/Inst Sec 10/Inst Sec 10.pdf"
+          test -f site/assistant/knowledge.json
+      - name: Apply Cost exam-night overlay (2026-12-20)
+        run: |
+          echo "5f29fbf7b42366afc4cbbe80a7e4fef54b55aa328978d1c45f6887a32c3b174c  cost-examnight-overlay-2026-12-20.zip" | sha256sum -c -
+          unzip -q -o cost-examnight-overlay-2026-12-20.zip -d site
+          grep -q "Cost__2.pdf" site/exam-night/cost-accounting/index.html
+          test -f "site/files/First Term/Cost Accounting/ExamNight/Cost__2.pdf"
+          test -f site/pages/d4b87d987ecd/p001.webp
+          test -f site/pages/d4b87d987ecd/p033.webp
+          grep -q "موريارتي المساعد الذكي" site/index.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
