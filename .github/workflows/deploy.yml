@@ -80,6 +80,7 @@ jobs:
           grep -q "موريارتي المساعد الذكي" site/index.html
       - name: Apply MIS exam mode (2026-12-20)
         run: |
+          mkdir -p site/exams/mis
           cp mis-exam-mode/Quiz_MIS_Full.html site/exams/mis/Quiz_MIS_Full.html
           grep -q "function examPick" site/exams/mis/Quiz_MIS_Full.html
           grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 مصطلح علمي" site/exams/mis/Quiz_MIS_Full.html
