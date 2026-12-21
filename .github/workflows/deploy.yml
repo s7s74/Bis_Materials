@@ -60,6 +60,7 @@ jobs:
             sad-exam-mode/Quiz_SAD_Full.html
             mobile-fixes-overlay-2026-12-20.zip
             search-overlay/**
+            ux-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
           clean: false
       - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
@@ -89,6 +90,7 @@ jobs:
           grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 مصطلح علمي" site/exams/mis/Quiz_MIS_Full.html
           grep -q "غلطاتي" site/exams/mis/Quiz_MIS_Full.html
           grep -q "EXAM_MINS=120" site/exams/mis/Quiz_MIS_Full.html
+          grep -q "تخرج فعلًا؟" site/exams/mis/Quiz_MIS_Full.html
       - name: Apply SAD exam mode (2026-12-20)
         run: |
           mkdir -p site/exams/sad
@@ -98,6 +100,7 @@ jobs:
           grep -q "إظهار الإجابة" site/exams/sad/Quiz_SAD_Full.html
           grep -q "غلطاتي" site/exams/sad/Quiz_SAD_Full.html
           grep -q "EXAM_MINS=120" site/exams/sad/Quiz_SAD_Full.html
+          grep -q "تخرج فعلًا؟" site/exams/sad/Quiz_SAD_Full.html
       - name: Apply mobile fixes overlay (2026-12-20)
         run: |
           echo "bf875a8f44c8a7857288c141fe46400a60b552ad3dd221f868afd195122a477b  mobile-fixes-overlay-2026-12-20.zip" | sha256sum -c -
@@ -111,6 +114,16 @@ jobs:
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "bis-shell-v11" site/sw.js
           grep -rl "bis-global-search" site/_next/static/chunks/ | grep -q .
+      - name: Apply UX overlay (2026-12-21)
+        run: |
+          echo "35a0631c1fbe0f536b5e517f03af5a98e78f21ae349b80919176af37cee2c581  ux-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o ux-overlay-2026-12-21.zip -d site
+          grep -q "ابحث في كل حاجة" site/index.html
+          grep -q "غلطاتي" site/index.html
+          grep -q "bis-shell-v12" site/sw.js
+          grep -q "bottom-nav" site/subject/mis/index.html
+          grep -rl "fs-main mark" site/_next/static/chunks/ | grep -q .
+          grep -q "data-ui" site/viewer.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

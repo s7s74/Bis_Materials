@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title id=tt>Quiz</title><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title id=tt>Quiz</title><script>try{var f=parseFloat(localStorage.getItem("bis-font-scale"));if(f&&f>=0.8&&f<=1.35)document.documentElement.style.fontSize=(f*100)+"%"}catch(e){}</script><style>
 :root{--bg:#eef6f4;--bg2:#e3effa;--c:#ffffff;--t:#14263a;--m:#5a6b7d;--p:#0b6fb8;--p2:#14a05a;--ok:#12a150;--no:#e0393e;--b:#d6e4ea;--sh:0 1px 0 #fff inset,0 10px 24px rgba(11,70,110,.12),0 2px 4px rgba(11,70,110,.08);--sh2:0 3px 0 rgba(11,70,110,.14),0 12px 22px rgba(11,70,110,.12);--soft:#f2f8fa;--grad:linear-gradient(135deg,#14a05a 0%,#0b6fb8 100%)}
-[data-theme=dark]{--bg:#0c1722;--bg2:#0a1d2b;--c:#14232f;--t:#e6f0f5;--m:#9db1c0;--p:#4aa8ec;--p2:#3ccf86;--ok:#3ccf86;--no:#ff6b70;--b:#26394a;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);--sh2:0 3px 0 rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.4);--soft:#0f1d29;--grad:linear-gradient(135deg,#0f8a4d 0%,#0a5d99 100%)}
+[data-theme=dark]{--bg:#050d15;--bg2:#071826;--c:#0d1f2e;--t:#d9e6ef;--m:#93a9ba;--p:#4aa8ec;--p2:#3ccf86;--ok:#3ccf86;--no:#ff6b70;--b:#1d3448;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);--sh2:0 3px 0 rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.4);--soft:#0f1d29;--grad:linear-gradient(135deg,#0f8a4d 0%,#0a5d99 100%)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;color:var(--t);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Arial",system-ui,sans-serif;line-height:1.7;background:radial-gradient(900px 420px at 85% -5%,rgba(20,160,90,.20),transparent),radial-gradient(900px 480px at 0% 0%,rgba(11,111,184,.20),transparent),linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;transition:background .3s,color .3s}
 #app{max-width:760px;margin:0 auto;padding:14px 14px 40px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(40px,env(safe-area-inset-bottom))}
@@ -279,9 +279,15 @@ function examPick(){
 
 Q.forEach((q,j)=>{if(!q.id)q.id='q'+j});
 const EXAM_MINS=120;
+/* تنبيه قبل الخروج من امتحان شغال (2026-12-21) */
+window.addEventListener('beforeunload',e=>{if(examGuard){e.preventDefault();e.returnValue=''}});
+window.addEventListener('popstate',()=>{if(!examGuard)return;
+  if(confirm('تخرج فعلًا؟ الامتحان شغال، وحلك والمؤقت هيضيعوا.')){examGuard=false;history.back()}
+  else history.pushState({exam:1},'')});
+
 const fmtT=s=>{s=Math.max(0,s);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;const p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(x):p(m)+':'+p(x)};
 const qHash=s=>{let h=5381;for(let j=0;j<s.length;j++)h=((h*33)^s.charCodeAt(j))>>>0;return h.toString(16)};
-let P,i,sc,st,best,W,done,timer,left,revMode,examMode,U,witIdx;
+let P,i,sc,st,best,W,done,timer,left,revMode,examMode,U,witIdx,examGuard=false;
 const LS='misQuizMISFullhtmlWrong',TH='misExamTheme',FL='misQuizMISFullhtmlFlag',HI='misQuizMISFullhtmlHist',SE='misQuizMISFullhtmlSel';
 const lget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -300,7 +306,7 @@ const TYS=[...new Set(Q.map(q=>q.ty))];
 function srcsFor(ch){return [...new Set(Q.filter(q=>ch=='all'||q.ch==ch).map(q=>q.src))]}
 const lvl=n=>1+Math.floor(n/5);
 const witLine=()=>WIT[(witIdx=(witIdx==null?Math.random()*WIT.length|0:witIdx+1))%WIT.length];
-function home(){clearInterval(timer);
+function home(){clearInterval(timer);examGuard=false;
   const wn=getW().filter(id=>Q.some(q=>q.id==id)).length;
   const fn=getF().filter(id=>Q.some(q=>q.id==id)).length;
   const sv=lget(SE,{});
@@ -355,7 +361,7 @@ function statBox(){const ids=getW();if(!ids.length)return "";
   const byC={},byS={};qs.forEach(q=>{byC[q.ch]=(byC[q.ch]||0)+1;byS[q.src]=(byS[q.src]||0)+1});
   const tc=Object.entries(byC).sort((a,b)=>b[1]-a[1])[0],ts=Object.entries(byS).sort((a,b)=>b[1]-a[1])[0];
   return `<div class=statbox><b>${ic('bulb')} ركّز فين؟</b><br>أكتر غلطاتك في شابتر ${tc[0]} (${tc[1]} سؤال) ومن مصدر «${SRCN[ts[0]]||ts[0]}» (${ts[1]} سؤال). ابدأ بيهم في المراجعة.</div>`}
-function run(src,mins,rev,exam){P=src;i=0;sc=0;st=0;best=0;W=[];U=[];revMode=rev;examMode=exam;left=mins*60;witIdx=null;
+function run(src,mins,rev,exam){P=src;i=0;sc=0;st=0;best=0;W=[];U=[];revMode=rev;examMode=exam;left=mins*60;witIdx=null;examGuard=!!exam;if(exam)history.pushState({exam:1},"");
   clearInterval(timer);
   if(mins>0){timer=setInterval(()=>{left--;const e=$("#tm");if(e)e.textContent=fmtT(left);const pill=$("#tmpill"),wn=$("#tmwarn");if(left<=600){if(pill)pill.classList.add("warn");if(wn){wn.textContent="فاضل ١٠ دقايق بس، راجع بسرعة!";wn.classList.add("on")}if(left==600&&navigator.vibrate)navigator.vibrate(200)}if(left<=0){clearInterval(timer);if(navigator.vibrate)navigator.vibrate([200,100,200]);fin(1)}},1000)}
   show()}
@@ -388,7 +394,7 @@ function ans(k,forceR,typed){if(done)return;done=1;const x=P[i],bs=[...document.
 function confetti(box){const cl=['#14a05a','#0b6fb8','#f59e0b','#ec4899','#8b5cf6','#22d3ee'];for(let k=0;k<46;k++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=cl[k%6];d.style.animationDelay=Math.random()*.9+'s';d.style.animationDuration=(2+Math.random()*1.6)+'s';box.append(d)}}
 function bandFor(p){return p>=100?'t100':p>=90?'t90':p>=75?'t75':p>=60?'t60':p>=50?'t50':p>=25?'t25':'t0'}
 function stickerFor(p){const b=STK[bandFor(p)],it=pick(b.items);return `<div class=stk><img src="${it.img}" alt="ميم النتيجة"><div class=sc>${pick(b.caps)}</div><div class=sm>${it.credit}</div></div>`}
-function fin(tmo){clearInterval(timer);left=0;if(tmo)P.forEach((q,j)=>{if(U[j]==null&&q.ty!='short'){addW(q.id);if(!W.includes(q))W.push(q)}});const n=P.length,p=n?Math.round(sc/n*100):0;
+function fin(tmo){clearInterval(timer);left=0;examGuard=false;if(tmo)P.forEach((q,j)=>{if(U[j]==null&&q.ty!='short'){addW(q.id);if(!W.includes(q))W.push(q)}});const n=P.length,p=n?Math.round(sc/n*100):0;
   const g=tmo?["انتهى الوقت","الوقت خلص! شوف نتيجتك وراجع غلطك."]:p>=90?["ممتاز من الأول","مستوى خرافي، ادخل الامتحان وانت قافلها."]:p>=75?["جيد جداً بامتياز","قربت من العلامة الكاملة، راجع الغلطات البسيطة."]:p>=60?["جيد ومطمّن","كويس، شوية مراجعة على الغلط وتبقى تمام التمام."]:p>=50?["على الحديدة","عدّيت بس على وتر، راجع الأسئلة الغلط كويس."]:["لسه بدري","مفيش مشكلة خالص، راجع الغلط وحاول تاني، لسه في وقت."];
   const C=326.7;
   const d=new Date();const ds=`${d.getDate()}/${d.getMonth()+1}`;
@@ -411,7 +417,7 @@ function browse(){
   bindT();$("#bh").onclick=home;window.scrollTo(0,0)}
 
 /* Full: multi-chapter + type + terms-chapter filters (same design) */
-home=function(){clearInterval(timer);
+home=function(){clearInterval(timer);examGuard=false;
   const wn=getW().filter(id=>Q.some(q=>q.id==id)).length;
   const fn=getF().filter(id=>Q.some(q=>q.id==id)).length;
   const hist=getH();
@@ -483,5 +489,5 @@ home=function(){clearInterval(timer);
   $("#br").onclick=browse;
 };
 
-theme();const qh=new URLSearchParams(location.search).get('qh');const qpool=typeof SA!=='undefined'?[...Q,...SA]:Q;const qfound=qh?qpool.find(q=>qHash(q.q)==qh):null;if(qfound)run([qfound],0,true,false);else home();
+theme();const qh=new URLSearchParams(location.search).get('qh');const qpool=typeof SA!=='undefined'?[...Q,...SA]:Q;const qfound=qh?qpool.find(q=>qHash(q.q)==qh):null;const mp=new URLSearchParams(location.search).get('mistakes');if(qfound)run([qfound],0,true,false);else if(mp){const ids=getW();const mq=shuf(Q.filter(q=>ids.includes(q.id)));if(mq.length)run(mq,0,true,false);else home()}else home();
 </script></body></html>
