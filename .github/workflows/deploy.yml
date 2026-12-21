@@ -61,6 +61,7 @@ jobs:
             mobile-fixes-overlay-2026-12-20.zip
             search-overlay/**
             ux-overlay-2026-12-21.zip
+            inst-examnight-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
           clean: false
       - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
@@ -124,6 +125,19 @@ jobs:
           grep -q "bottom-nav" site/subject/mis/index.html
           grep -rl "fs-main mark" site/_next/static/chunks/ | grep -q .
           grep -q "data-ui" site/viewer.html
+      - name: Apply Institutions exam-night overlay (2026-12-21)
+        run: |
+          echo "dc70cc18d8f8eb7f5e57dc156753b26f6eaae88f8b9ce7cb5b3a03f4debad42d  inst-examnight-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o inst-examnight-overlay-2026-12-21.zip -d site
+          grep -q "ليلة الامتحان — كل الأسئلة محلولة" site/exam-night/financial-institutions/index.html
+          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Mid-term revision financial institutions.pdf"
+          test -f "site/files/First Term/Financial Institutions BIS 2027/Lect/Mid-term revision financial institutions.pdf"
+          test -f site/pages/32d106fa9ec6/p001.webp
+          test -f site/pages/32d106fa9ec6/p018.webp
+          grep -q "كل الأسئلة محلولة" site/search/financial-institutions.json
+          grep -q "كل الأسئلة محلولة" site/assistant/knowledge.json
+          grep -q "bis-shell-v13" site/sw.js
+          grep -q "ابحث في كل حاجة" site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
