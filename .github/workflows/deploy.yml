@@ -62,6 +62,7 @@ jobs:
             search-overlay/**
             ux-overlay-2026-12-21.zip
             inst-examnight-overlay-2026-12-21.zip
+            inst-examnight2-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
           clean: false
       - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
@@ -137,6 +138,24 @@ jobs:
           grep -q "كل الأسئلة محلولة" site/assistant/knowledge.json
           grep -q "bis-shell-v13" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
+      - name: Apply Institutions exam-night additions overlay (2026-12-21)
+        run: |
+          echo "d19a4964ff367942ac2cf8417b8ef9058639e6dc49e0c3e2218e22927b6b5993  inst-examnight2-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o inst-examnight2-overlay-2026-12-21.zip -d site
+          grep -q "سبورة شراء الأوراق المالية" site/exam-night/financial-institutions/index.html
+          grep -q "سبورة بيع الأوراق المالية" site/exam-night/financial-institutions/index.html
+          grep -q "مراجعة المؤسسات المالية — الجزء الثاني" site/exam-night/financial-institutions/index.html
+          grep -q "مراجعة شركات التأمين" site/exam-night/financial-institutions/index.html
+          grep -q "ليلة الامتحان — كل الأسئلة محلولة" site/exam-night/financial-institutions/index.html
+          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Board buying securities.jpg"
+          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Board selling securities.jpg"
+          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Institutions Revision part 2.pdf"
+          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Insurance companies revision.pdf"
+          test -f site/pages/83bf54ddbea3/p013.webp
+          test -f site/pages/adabab6945e6/p012.webp
+          grep -q "الجزء الثاني" site/search/financial-institutions.json
+          grep -q "شركات التأمين" site/assistant/knowledge.json
+          grep -q "bis-shell-v14" site/sw.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
