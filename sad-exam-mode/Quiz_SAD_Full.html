@@ -132,6 +132,20 @@ select{padding:10px;border-radius:12px;width:100%;background:var(--c);color:var(
 .tin:focus{outline:none;border-color:var(--p)}
 .tin.ok{border-color:var(--ok);background:rgba(18,161,80,.14)}
 .tin.no{border-color:var(--no);background:rgba(224,57,62,.12);animation:shake .4s}
+
+/* غلطاتي ومؤقت الامتحان (2026-12-21) */
+.top{position:sticky;top:6px;z-index:40;background:linear-gradient(var(--bg),var(--bg2));padding:6px 2px;border-radius:16px}
+.pill.tm{font-size:1rem;border-color:var(--p)}
+.pill.tm.warn{background:var(--no);border-color:var(--no);color:#fff;animation:tmpulse 1s ease-in-out infinite}
+.pill.tm.warn #tm{color:#fff}
+@keyframes tmpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#tmwarn{display:none;margin-top:8px;text-align:center;font-weight:800;color:var(--no)}
+#tmwarn.on{display:block}
+.mistbox{margin-top:14px;background:rgba(224,57,62,.07);border:1px dashed var(--no);border-radius:16px;padding:12px 14px;text-align:center}
+.mistbox b{font-size:1.05rem}
+.mistbox .subt{margin:2px 0 0}
+.mistbox .pb{margin-top:10px}
+@media(max-width:480px){.top{gap:5px}.pill{padding:3px 8px;font-size:.82rem}.pill.tm{font-size:.92rem}}
 </style></head><body><div id="app"></div><script>
 /* ================================================================
    بيانات المادة — الجزء ده بس اللي بيتبدل من مادة لمادة
@@ -261,6 +275,10 @@ function examPick(){
     return shuf(out)};
   return [...take(Q.filter(q=>q.ty=='mcq'),20),...take(Q.filter(q=>q.ty=='tf'),20),...take(SA,20)]}
 
+Q.forEach((q,j)=>{if(!q.id)q.id='q'+j});
+const EXAM_MINS=120;
+const fmtT=s=>{s=Math.max(0,s);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;const p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(x):p(m)+':'+p(x)};
+const qHash=s=>{let h=5381;for(let j=0;j<s.length;j++)h=((h*33)^s.charCodeAt(j))>>>0;return h.toString(16)};
 let P,i,sc,st,best,W,done,timer,left,revMode,examMode,U,witIdx;
 const LS='sadQuizSADFullhtmlWrong',TH='misExamTheme',FL='sadQuizSADFullhtmlFlag',HI='sadQuizSADFullhtmlHist',SE='sadQuizSADFullhtmlSel';
 const lget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -302,8 +320,8 @@ function home(){clearInterval(timer);
   </div>
   <div class=cnt id=ccnt></div>
   <button class=pb id=go>${ic('play')} ابدأ الامتحان</button>
-  <div class=exsw>🎭 <b>وضع الامتحان:</b> 60 سؤال — 20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة، عشوائي من المنهج كله وكل الشباتر ممثلة، وكل مرة أسئلة مختلفة. الاختيار والصح والغلط تصحيحهم في الآخر، والإجابة القصيرة حلها لوحدك وبعدين دوس إظهار الإجابة. <button class="pb sec" id=gx style="margin:0;padding:8px 14px">ابدأ وضع الامتحان</button></div>
-  ${wn?`<button class="pb sec" id=wr>${ic('redo')} راجع الأسئلة اللي غلطت فيها (${wn})</button><button class="pb sec" id=wc>${ic('trash')} امسح قائمة الغلط</button>`:""}
+  <div class=exsw>🎭 <b>وضع الامتحان:</b> 60 سؤال — 20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة، عشوائي من المنهج كله وكل الشباتر ممثلة، وكل مرة أسئلة مختلفة. بساعة ساعتين زي اللجنة، والوقت باين فوق، ولما يخلص الامتحان يتسلم لوحده. الاختيار والصح والغلط تصحيحهم في الآخر، والإجابة القصيرة حلها لوحدك وبعدين دوس إظهار الإجابة. <button class="pb sec" id=gx style="margin:0;padding:8px 14px">ابدأ وضع الامتحان</button></div>
+  <div class=mistbox><b>${ic('redo')} غلطاتي (${wn})</b><p class=subt>${wn?"أسئلة غلطت فيها قبل كده ومحفوظة على جهازك. حلها صح تتشال من القائمة.":"لسه مفيش غلطات محفوظة. أي سؤال تغلط فيه هيتجمع هنا عشان ترجع تحله."}</p>${wn?`<button class="pb sec" id=wr>${ic('play')} حل غلطاتي تاني</button><button class="pb sec" id=wc>${ic('trash')} صفّر غلطاتي</button>`:""}</div>
   ${fn?`<button class="pb sec" id=fr>${ic('flag')} كويز من الأسئلة المعلّمة (${fn})</button>`:""}
   <button class="pb sec" id=br>${ic('book')} تصفّح كل الأسئلة بالإجابات (مراجعة سريعة)</button>
   ${hist.length?`<div class=statbox><b>${ic('star')} سجل نتائجك (آخر ${hist.length})</b><table class=hist><tr><th>التاريخ</th><th>النتيجة</th><th>النسبة</th><th>الوضع</th></tr>${hist.map(h=>`<tr><td>${h.d}</td><td dir=ltr>${h.s} / ${h.n}</td><td dir=ltr>${h.p}%</td><td>${h.m}</td></tr>`).join("")}</table></div>`:""}
@@ -324,9 +342,9 @@ function home(){clearInterval(timer);
   $("#cn").onchange=saveSel;$("#tmv").onchange=saveSel;
   updSrc();
   $("#go").onclick=()=>{let s=shuf(sel());const cv=$("#cn").value;if(cv!='all')s=s.slice(0,+cv);run(s,+$("#tmv").value,false,false)};
-  $("#gx").onclick=()=>run(examPick(),+$("#tmv").value,false,true);
+  $("#gx").onclick=()=>run(examPick(),EXAM_MINS,false,true);
   if(wn){$("#wr").onclick=()=>{const ids=getW();run(shuf(Q.filter(q=>ids.includes(q.id))),0,true,false)};
-    $("#wc").onclick=()=>{setW([]);home()}}
+    $("#wc").onclick=()=>{if(confirm("تصفّر كل غلطاتك المحفوظة؟")){setW([]);home()}}}
   if(fn)$("#fr").onclick=()=>{const ids=getF();run(shuf(Q.filter(q=>ids.includes(q.id))),0,false,false)};
   $("#br").onclick=browse;
 }
@@ -337,12 +355,12 @@ function statBox(){const ids=getW();if(!ids.length)return "";
   return `<div class=statbox><b>${ic('bulb')} ركّز فين؟</b><br>أكتر غلطاتك في شابتر ${tc[0]} (${tc[1]} سؤال) ومن مصدر «${SRCN[ts[0]]||ts[0]}» (${ts[1]} سؤال). ابدأ بيهم في المراجعة.</div>`}
 function run(src,mins,rev,exam){P=src;i=0;sc=0;st=0;best=0;W=[];U=[];revMode=rev;examMode=exam;left=mins*60;witIdx=null;
   clearInterval(timer);
-  if(mins>0){timer=setInterval(()=>{left--;const e=$("#tm");if(e)e.textContent=`${String(left/60|0).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(timer);fin(1)}},1000)}
+  if(mins>0){timer=setInterval(()=>{left--;const e=$("#tm");if(e)e.textContent=fmtT(left);const pill=$("#tmpill"),wn=$("#tmwarn");if(left<=600){if(pill)pill.classList.add("warn");if(wn){wn.textContent="فاضل ١٠ دقايق بس، راجع بسرعة!";wn.classList.add("on")}if(left==600&&navigator.vibrate)navigator.vibrate(200)}if(left<=0){clearInterval(timer);if(navigator.vibrate)navigator.vibrate([200,100,200]);fin(1)}},1000)}
   show()}
 function show(){const x=P[i];done=0;
-  const tmx=left>0?`<span class=pill>${ic('clock')}<span id=tm>${String(left/60|0).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</span></span>`:"";
+  const tmx=left>0?`<span class="pill tm${left<=600?' warn':''}" id=tmpill>${ic('clock')} الوقت <span id=tm>${fmtT(left)}</span></span>`:"";
   const fl=getF().includes(x.id);
-  $("#app").innerHTML=tbar()+`<div class=top><span class="pill lv" id=lv>${ic('bolt')} مستوى ${lvl(sc)}</span><span class=pill dir=ltr>${i+1} / ${P.length}</span>${tmx}<span class="pill fl">${ic('flame')} ${st}</span><span class="pill st">${ic('star')} ${sc}</span></div><div class=pbar-wrap><div class=bar><i style="width:${i/P.length*100}%"></i></div><span class=ppct id=pp>${Math.round(i/P.length*100)}%</span></div><div class="card qcard"><button class="flg ${fl?'on':''}" id=flb title="علّم السؤال للمراجعة">${ic('flag')}</button><div class=meta><span>${x.ch?("شابتر "+x.ch):"مصطلحات"}</span><span>${SRCN[x.src]||x.src}</span><span>${TYN[x.ty]||x.ty}</span>${examMode?`<span>وضع الامتحان</span>`:""}</div><div class=qh><div class=q dir=ltr>${E(x.q)}</div><button id=hb hidden title="ترجمة وشرح">؟</button></div><div id=os></div><div id=msg></div><div id=ex class=ex hidden></div><button class=pb id=nx hidden>${P.length>i+1?"السؤال التالي":"شوف النتيجة"} ${ic('next')}</button></div><div class=wit>${witLine()}</div>`;
+  $("#app").innerHTML=tbar()+`<div class=top><span class="pill lv" id=lv>${ic('bolt')} مستوى ${lvl(sc)}</span><span class=pill dir=ltr>${i+1} / ${P.length}</span>${tmx}<span class="pill fl">${ic('flame')} ${st}</span><span class="pill st">${ic('star')} ${sc}</span></div>${examMode?`<div id=tmwarn class="${left>0&&left<=600?'on':''}">${left>0&&left<=600?"فاضل ١٠ دقايق بس، راجع بسرعة!":""}</div>`:""}<div class=pbar-wrap><div class=bar><i style="width:${i/P.length*100}%"></i></div><span class=ppct id=pp>${Math.round(i/P.length*100)}%</span></div><div class="card qcard"><button class="flg ${fl?'on':''}" id=flb title="علّم السؤال للمراجعة">${ic('flag')}</button><div class=meta><span>${x.ch?("شابتر "+x.ch):"مصطلحات"}</span><span>${SRCN[x.src]||x.src}</span><span>${TYN[x.ty]||x.ty}</span>${examMode?`<span>وضع الامتحان</span>`:""}</div><div class=qh><div class=q dir=ltr>${E(x.q)}</div><button id=hb hidden title="ترجمة وشرح">؟</button></div><div id=os></div><div id=msg></div><div id=ex class=ex hidden></div><button class=pb id=nx hidden>${P.length>i+1?"السؤال التالي":"شوف النتيجة"} ${ic('next')}</button></div><div class=wit>${witLine()}</div>`;
   bindT();
   $("#flb").onclick=()=>{const on=togF(x.id);$("#flb").classList.toggle('on',on)};
   requestAnimationFrame(()=>{const b=document.querySelector('.bar i');if(b)b.style.width=(i/P.length*100)+'%'});
@@ -353,12 +371,12 @@ function ans(k,forceR,typed){if(done)return;done=1;const x=P[i],bs=[...document.
   U[i]=k;
   if(examMode){
     if(bs[k])bs[k].classList.add("sel");
-    if(r){sc++}else{W.push(x);addW(x.id)}
+    if(r){sc++;remW(x.id)}else{W.push(x);addW(x.id)}
     bs.forEach(b=>b.disabled=true);
     $("#nx").hidden=false;$("#nx").onclick=()=>{++i<P.length?show():fin(0)};
     return}
   bs.forEach((b,j)=>{b.disabled=true;if(j==x.a)b.classList.add("ok")});
-  if(r){sc++;st++;best=Math.max(best,st);if(revMode)remW(x.id)}else{st=0;if(bs[k])bs[k].classList.add("no");W.push(x);addW(x.id)}
+  if(r){sc++;st++;best=Math.max(best,st);remW(x.id)}else{st=0;if(bs[k])bs[k].classList.add("no");W.push(x);addW(x.id)}
   const bar=document.querySelector('.bar i');if(bar)bar.style.width=((i+1)/P.length*100)+'%';
   const pp=$("#pp");if(pp)pp.textContent=Math.round((i+1)/P.length*100)+'%';
   $("#msg").innerHTML=ic(r?'ok':'bulb')+" "+pick(r?GOOD:BAD);$("#msg").style.color=r?"var(--ok)":"var(--no)";
@@ -369,7 +387,7 @@ function ans(k,forceR,typed){if(done)return;done=1;const x=P[i],bs=[...document.
 function confetti(box){const cl=['#14a05a','#0b6fb8','#f59e0b','#ec4899','#8b5cf6','#22d3ee'];for(let k=0;k<46;k++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=cl[k%6];d.style.animationDelay=Math.random()*.9+'s';d.style.animationDuration=(2+Math.random()*1.6)+'s';box.append(d)}}
 function bandFor(p){return p>=100?'t100':p>=90?'t90':p>=75?'t75':p>=60?'t60':p>=50?'t50':p>=25?'t25':'t0'}
 function stickerFor(p){const b=STK[bandFor(p)],it=pick(b.items);return `<div class=stk><img src="${it.img}" alt="ميم النتيجة"><div class=sc>${pick(b.caps)}</div><div class=sm>${it.credit}</div></div>`}
-function fin(tmo){clearInterval(timer);left=0;const n=P.length,gn=P.filter(q=>q.ty!='short').length||n,p=gn?Math.round(sc/gn*100):0;
+function fin(tmo){clearInterval(timer);left=0;if(tmo)P.forEach((q,j)=>{if(U[j]==null&&q.ty!='short'){addW(q.id);if(!W.includes(q))W.push(q)}});const n=P.length,gn=P.filter(q=>q.ty!='short').length||n,p=gn?Math.round(sc/gn*100):0;
   const g=tmo?["انتهى الوقت","الوقت خلص! شوف نتيجتك وراجع غلطك."]:p>=90?["ممتاز من الأول","مستوى خرافي، ادخل الامتحان وانت قافلها."]:p>=75?["جيد جداً بامتياز","قربت من العلامة الكاملة، راجع الغلطات البسيطة."]:p>=60?["جيد ومطمّن","كويس، شوية مراجعة على الغلط وتبقى تمام التمام."]:p>=50?["على الحديدة","عدّيت بس على وتر، راجع الأسئلة الغلط كويس."]:["لسه بدري","مفيش مشكلة خالص، راجع الغلط وحاول تاني، لسه في وقت."];
   const C=326.7;
   const d=new Date();const ds=`${d.getDate()}/${d.getMonth()+1}`;
@@ -378,7 +396,7 @@ function fin(tmo){clearInterval(timer);left=0;const n=P.length,gn=P.filter(q=>q.
   $("#app").innerHTML=tbar()+`<div class="card res"><span class=trophy style="display:block;margin:0 auto">${ic('trophy','width:64px;height:64px')}</span><h2 style="margin:6px 0">النتيجة النهائية</h2><div class=ring><svg viewBox="0 0 120 120"><defs><linearGradient id=gr x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#14a05a"/><stop offset=1 stop-color="#0b6fb8"/></linearGradient></defs><circle class=bg cx=60 cy=60 r=52 /><circle class=fg id=rg cx=60 cy=60 r=52 style="stroke-dashoffset:${C}"/></svg><b class=grad-t>${p}%</b></div><div class=big>${sc} / ${gn}</div>${gn!=n?`<p class=subt>+ ${n-gn} سؤال إجابة قصيرة للمراجعة الذاتية (مش محسوبة في النتيجة)</p>`:""}<h2 style="margin:4px 0">${g[0]}</h2><p>${g[1]}</p>${stickerFor(p)}<div class=stats><span class="pill lv">${ic('bolt')} مستوى ${lvl(sc)}</span><span class="pill fl">${ic('flame')} أطول سلسلة ${best}</span><span class="pill st">${ic('star')} ${sc} صح</span></div><button class=pb id=a1>${ic('home')} الرئيسية</button> <button class="pb sec" id=a3>${ic('redo')} ${examMode?"امتحان جديد بأسئلة مختلفة":"امتحان جديد بنفس الاختيارات"}</button> <button class="pb sec" id=a4>${ic('copy')} انسخ نتيجتك تبعتها للجروب</button> ${W.length?`<button class="pb sec" id=a2>${ic('pen')} أعد الأسئلة الغلط (${W.length})</button>`:""}</div>${examMode?`<div class="card rev"><h3 style="margin:4px 0">مراجعة إجاباتك</h3>${P.map((q,j)=>revItem(q,j)).join("")}</div>`:""}<div class=wit>${witLine()}</div>`;
   bindT();setTimeout(()=>{const r=$("#rg");if(r)r.style.strokeDashoffset=C*(1-p/100)},60);
   if(p>=60&&!tmo)confetti($(".res"));
-  $("#a1").onclick=home;$("#a3").onclick=()=>run(examMode?examPick():shuf(P),0,revMode,examMode);if(W.length)$("#a2").onclick=()=>run(shuf(W),0,revMode,false);
+  $("#a1").onclick=home;$("#a3").onclick=()=>run(examMode?examPick():shuf(P),examMode?EXAM_MINS:0,revMode,examMode);const mw=getW().filter(id=>Q.some(q=>q.id==id));if(mw.length){const b=document.createElement("button");b.className="pb sec";b.innerHTML=ic('redo')+` راجع كل غلطاتي (${mw.length})`;b.onclick=()=>run(shuf(Q.filter(q=>mw.includes(q.id))),0,true,false);$("#a1").after(b)}if(W.length)$("#a2").onclick=()=>run(shuf(W),0,revMode,false);
   $("#a4").onclick=()=>{const b=$("#a4"),lab=ic('copy')+" انسخ نتيجتك تبعتها للجروب";
     const done=m=>{b.innerHTML=m;setTimeout(()=>b.innerHTML=lab,2500)};
     const manual=()=>{let bx=$("#cpbox");if(!bx){bx=document.createElement('textarea');bx.id='cpbox';bx.readOnly=true;bx.rows=2;bx.style.cssText='display:block;width:92%;margin:10px auto;padding:10px;border-radius:12px;font:inherit;text-align:center';b.after(bx)}bx.value=shareTxt;bx.focus();bx.select();try{bx.setSelectionRange(0,99999)}catch(e){}done("الرسالة ظهرت تحت، دوس عليها مطوّلاً وانسخ 👇")};
@@ -417,12 +435,12 @@ home=function(){clearInterval(timer);
   </fieldset>
   <div class=row2>
     <div><label>${ic('hash')} عدد الأسئلة</label><select id=cn><option value=all selected>الكل</option>${[10,20,30,40,50].map(n=>`<option>${n}</option>`).join("")}</select></div>
-    <div><label>${ic('clock')} وقت (اختياري)</label><select id=tmv><option value=0>بدون وقت</option>${[15,30,45,60].map(n=>`<option value=${n}>${n} دقيقة</option>`).join("")}</select></div>
+    <div><label>${ic('clock')} وقت وضع الامتحان</label><div class=cnt style="margin-top:6px">ساعتين زي اللجنة</div></div>
   </div>
   <div class=cnt id=ccnt role=alert></div>
   <button class=pb id=go>${ic('play')} ابدأ الامتحان</button>
-  <div class=exsw>🎭 <b>وضع الامتحان:</b> 60 سؤال — 20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة، عشوائي من المنهج كله وكل الشباتر ممثلة، وكل مرة أسئلة مختلفة. الاختيار والصح والغلط تصحيحهم في الآخر، والإجابة القصيرة حلها لوحدك وبعدين دوس إظهار الإجابة. <button class="pb sec" id=gx style="margin:0;padding:8px 14px">ابدأ وضع الامتحان</button></div>
-  ${wn?`<button class="pb sec" id=wr>${ic('redo')} راجع الأسئلة اللي غلطت فيها (${wn})</button><button class="pb sec" id=wc>${ic('trash')} امسح قائمة الغلط</button>`:""}
+  <div class=exsw>🎭 <b>وضع الامتحان:</b> 60 سؤال — 20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة، عشوائي من المنهج كله وكل الشباتر ممثلة، وكل مرة أسئلة مختلفة. بساعة ساعتين زي اللجنة، والوقت باين فوق، ولما يخلص الامتحان يتسلم لوحده. الاختيار والصح والغلط تصحيحهم في الآخر، والإجابة القصيرة حلها لوحدك وبعدين دوس إظهار الإجابة. <button class="pb sec" id=gx style="margin:0;padding:8px 14px">ابدأ وضع الامتحان</button></div>
+  <div class=mistbox><b>${ic('redo')} غلطاتي (${wn})</b><p class=subt>${wn?"أسئلة غلطت فيها قبل كده ومحفوظة على جهازك. حلها صح تتشال من القائمة.":"لسه مفيش غلطات محفوظة. أي سؤال تغلط فيه هيتجمع هنا عشان ترجع تحله."}</p>${wn?`<button class="pb sec" id=wr>${ic('play')} حل غلطاتي تاني</button><button class="pb sec" id=wc>${ic('trash')} صفّر غلطاتي</button>`:""}</div>
   ${fn?`<button class="pb sec" id=fr>${ic('flag')} كويز من الأسئلة المعلّمة (${fn})</button>`:""}
   <button class="pb sec" id=br>${ic('book')} تصفّح كل الأسئلة بالإجابات (مراجعة سريعة)</button>
   ${hist.length?`<div class=statbox><b>${ic('star')} سجل نتائجك (آخر ${hist.length})</b><table class=hist><tr><th>التاريخ</th><th>النتيجة</th><th>النسبة</th><th>الوضع</th></tr>${hist.map(h=>`<tr><td>${h.d}</td><td dir=ltr>${h.s} / ${h.n}</td><td dir=ltr>${h.p}%</td><td>${h.m}</td></tr>`).join("")}</table></div>`:""}
@@ -457,12 +475,12 @@ home=function(){clearInterval(timer);
   document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=upd);
   upd();
   $("#go").onclick=()=>{let s=shuf(sel());if(!s.length)return;const cv=$("#cn").value;if(cv!='all')s=s.slice(0,+cv);run(s,0,false,false)};
-  $("#gx").onclick=()=>run(examPick(),+$("#tmv").value,false,true);
+  $("#gx").onclick=()=>run(examPick(),EXAM_MINS,false,true);
   if(wn){$("#wr").onclick=()=>{const ids=getW();run(shuf(Q.filter(q=>ids.includes(q.id))),0,true,false)};
-    $("#wc").onclick=()=>{setW([]);home()}}
+    $("#wc").onclick=()=>{if(confirm("تصفّر كل غلطاتك المحفوظة؟")){setW([]);home()}}}
   if(fn)$("#fr").onclick=()=>{const ids=getF();run(shuf(Q.filter(q=>ids.includes(q.id))),0,false,false)};
   $("#br").onclick=browse;
 };
 
-theme();home();
+theme();const qh=new URLSearchParams(location.search).get('qh');const qpool=typeof SA!=='undefined'?[...Q,...SA]:Q;const qfound=qh?qpool.find(q=>qHash(q.q)==qh):null;if(qfound)run([qfound],0,true,false);else home();
 </script></body></html>
