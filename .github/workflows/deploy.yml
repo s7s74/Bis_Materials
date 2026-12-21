@@ -33,6 +33,7 @@ jobs:
           sparse-checkout: |
             sad-book-end-overlay-2026-12-21.zip
             sad-short-format-overlay-2026-12-21.zip
+            sad-new-questions-overlay-2026-12-21.zip
             mis-terms-flex-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
@@ -71,6 +72,10 @@ jobs:
         run: |
           echo "4987683fd86dbf5e1589ee75e628b1b440a32c13ccd3c09127ef741ae9eb59c5  sad-short-format-overlay-2026-12-21.zip" | sha256sum -c -
           unzip -q -o sad-short-format-overlay-2026-12-21.zip -d site
+      - name: Apply SAD new questions overlay (2026-12-21)
+        run: |
+          echo "25fa89596dd708fdb1f1f4fc34acce59e6717faaed752726544637f3bc8d01a8  sad-new-questions-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o sad-new-questions-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -122,7 +127,7 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v17" site/sw.js
+          grep -q "bis-shell-v18" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
@@ -143,6 +148,10 @@ jobs:
           grep -q "What is acceptance testing?" site/assistant/knowledge.json
           grep -q "١٠٨ سؤال" site/exam-night/analysis-design/index.html
           grep -q "١٠٢ إجابة قصيرة" site/exam-night/analysis-design/index.html
+          # أسئلة جديدة في ليلة امتحان تحليل وتصميم النظم (2026-12-21)
+          test -s site/exams/sad/Quiz_System_Analysis_1.html
+          grep -q "أسئلة جديدة — ١٠٠ سؤال" site/exam-night/analysis-design/index.html
+          ! grep -q "حسين" site/exams/sad/Quiz_System_Analysis_1.html
           python3 - <<'PYEOF2'
           import json, re
           notes = open("site/exams/sad/Notes_SAD_Short.html", encoding="utf-8").read()
