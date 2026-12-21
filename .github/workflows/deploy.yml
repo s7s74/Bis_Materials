@@ -25,137 +25,95 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Download site bundle
+      # الحزمة كاملة لوحدها (كل الملفات والصفحات والامتحانات)، ومفيش
+      # خطوة checkout بعد التنزيل: دي كانت بتمسح مساحة الشغل وبتشيل
+      # الحزمة كلها، فكان بيتنشر 15 ميجا إضافات بس بدل 880 ميجا.
+      # روابط الأجزاء مؤقتة (48 ساعة من 2026-12-21 14:08 UTC)،
+      # ولو انتهت النشر هيقع هنا بصوت عالي ومش هيتنشر موقع ناقص.
+      - name: Download complete site bundle
         run: |
-          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1164746179375446/ps1ac3nrwz86w7wm6rv201fj/part-00"
-          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1495057943696331/1169452365944764/1zq1en0qm2086ah1g265ehtr/part-01"
-          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1495057943696331/1149110374669416/naimksfuz3fgde59jati8hh0/part-02"
-          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1495057943696331/2423992751719535/90ojsbdvxl7htikq7leewx9s/part-03"
-          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1495057943696331/1531018342283848/zvpefaa5ghnk36vf08j5vk3b/part-04"
-          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1495057943696331/1498846869115036/41sx5hbs1mf9ereikie26gg9/part-05"
-          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1495057943696331/1714652576704595/cj1dp4b12jsfx16szzk9tcc2/part-06"
-          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1495057943696331/1169302352623847/wpuiuvq070k8ww07fvf9lfhw/part-07"
-          curl -fL --retry 3 -o part-08 "https://muse.ai/files/1495057943696331/1132747179767217/y4dzlp9gtalnfzniaxytiiel/part-08"
-          curl -fL --retry 3 -o part-09 "https://muse.ai/files/1495057943696331/1163761096296125/iepuocfna2m4aw1heoozt4rx/part-09"
-          curl -fL --retry 3 -o part-10 "https://muse.ai/files/1495057943696331/1499245028978178/ch1wmjlw2ti8ko5b4sw2md3a/part-10"
-          curl -fL --retry 3 -o part-11 "https://muse.ai/files/1495057943696331/1885144042833344/th1vkch79fkggl38v2jst6d8/part-11"
-          curl -fL --retry 3 -o part-12 "https://muse.ai/files/1495057943696331/2079847486320786/3jztr4bldq99qxqdq5zj9rsc/part-12"
-          curl -fL --retry 3 -o part-13 "https://muse.ai/files/1495057943696331/1243926277962612/9tsqzovea4ir926n2152iut1/part-13"
-          curl -fL --retry 3 -o part-14 "https://muse.ai/files/1495057943696331/1166242079384374/einvf5lpkqjsh2tvbknajefi/part-14"
-          curl -fL --retry 3 -o part-15 "https://muse.ai/files/1495057943696331/2136263630350243/zsgg4og7ubq2gp5sjhr3ta77/part-15"
-          curl -fL --retry 3 -o part-16 "https://muse.ai/files/1495057943696331/2460471044780812/6hstnb3c185oooy17joaw0fm/part-16"
-          curl -fL --retry 3 -o part-17 "https://muse.ai/files/1495057943696331/1495475342078793/10ij7uzddzbqldo6kbzfb5eq/part-17"
-          curl -fL --retry 3 -o part-18 "https://muse.ai/files/1495057943696331/1880700413276699/q0ot6ggoyobu8t18296gmtll/part-18"
+          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1902387737459405/6uaxhqy8xc4v1wkwx7ku831w/part-00"
+          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1495057943696331/1684296056495821/5yq3ktswf4etlli08yz59wso/part-01"
+          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1495057943696331/4114212868874807/adzfuqocyn0qt9b7y4v3ahjx/part-02"
+          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1495057943696331/1923493765669650/4fzib2mcks4zog7199zlgu4j/part-03"
+          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1495057943696331/2101042117266693/9kyik2b8emss2l6nb3ccg4i2/part-04"
+          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1495057943696331/2651567498627595/wgz5xvv62wqrnuc1b3iuw0q3/part-05"
+          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1495057943696331/1714898173611269/y8js1x94hl779rygbjp7crqb/part-06"
+          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1495057943696331/1213302131168193/ct5i4owk738ldaaqcf73pt4n/part-07"
+          curl -fL --retry 3 -o part-08 "https://muse.ai/files/1495057943696331/1189565196861131/uljbrd1ep44s4i1i8qeef9j7/part-08"
+          curl -fL --retry 3 -o part-09 "https://muse.ai/files/1495057943696331/1894894538499704/7sgj6wi1uef8gxulaiwl6xl5/part-09"
+          curl -fL --retry 3 -o part-10 "https://muse.ai/files/1495057943696331/1200468289396722/rv1lc8gl34i0a9kslrcpg7of/part-10"
+          curl -fL --retry 3 -o part-11 "https://muse.ai/files/1495057943696331/1206328865105265/wvvnor0kskig2q8jpcwbbhlg/part-11"
+          curl -fL --retry 3 -o part-12 "https://muse.ai/files/1495057943696331/1061393333668291/l2aqjf9fc499yrygqh21df0w/part-12"
+          curl -fL --retry 3 -o part-13 "https://muse.ai/files/1495057943696331/1526723812669999/qpg5iluyirr4qlz4ekp5kw74/part-13"
+          curl -fL --retry 3 -o part-14 "https://muse.ai/files/1495057943696331/2358964251624340/kx7fbjiq0of3sotb211vx214/part-14"
+          curl -fL --retry 3 -o part-15 "https://muse.ai/files/1495057943696331/1915024586207574/na56ld07f71ejeuvxnv6sf1i/part-15"
+          curl -fL --retry 3 -o part-16 "https://muse.ai/files/1495057943696331/2075208119975524/0znaz5dg1h8njf2m5ly8vren/part-16"
+          curl -fL --retry 3 -o part-17 "https://muse.ai/files/1495057943696331/1491006849822881/jptmxq4hw1cuasx8vo2mn5ja/part-17"
+          curl -fL --retry 3 -o part-18 "https://muse.ai/files/1495057943696331/1945472633138415/jt6mmuu668oo9vvkopbf2xyt/part-18"
+          curl -fL --retry 3 -o part-19 "https://muse.ai/files/1495057943696331/1212896108357329/qif4qawp83hcw25dc8cdc5fr/part-19"
           cat part-* > site.zip
-          echo "0769eb725f9ac150dde4b5636643862abf8888eabb9f757bd639d1ccc738a152  site.zip" | sha256sum -c -
+          echo "5cb6c09eb36b472ecc7bdaa2c7d128222003c10f80b94d6f7881c26d724d1035  site.zip" | sha256sum -c -
           mkdir site
           unzip -q site.zip -d site
-      - name: Checkout update overlay
-        uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            update-overlay-2026-12-20.zip
-            cost-examnight-overlay-2026-12-20.zip
-            mis-exam-mode/Quiz_MIS_Full.html
-            sad-exam-mode/Quiz_SAD_Full.html
-            mobile-fixes-overlay-2026-12-20.zip
-            search-overlay/**
-            ux-overlay-2026-12-21.zip
-            inst-examnight-overlay-2026-12-21.zip
-            inst-examnight2-overlay-2026-12-21.zip
-          sparse-checkout-cone-mode: false
-          clean: false
-      - name: Apply update overlay (Inst Sec 8-10, 2026-12-20)
+      - name: Verify bundle is complete (fail if anything is missing)
         run: |
-          echo "4c14b9d6cc4ca791899425539389bf92555b36eddfe4601b845828b215735529  update-overlay-2026-12-20.zip" | sha256sum -c -
-          unzip -q -o update-overlay-2026-12-20.zip -d site
-          grep -q "موريارتي المساعد الذكي" site/index.html
-          grep -q "Inst Sec 10.pdf" site/subject/financial-institutions/index.html
-          test -f "site/files/Hidden/Institutions/Inst Sec 8/Inst Sec 8.pdf"
-          test -f "site/files/Hidden/Institutions/Inst Sec 9/Inst Sec 9.pdf"
-          test -f "site/files/Hidden/Institutions/Inst Sec 10/Inst Sec 10.pdf"
-          test -f site/assistant/knowledge.json
-      - name: Apply Cost exam-night overlay (2026-12-20)
-        run: |
-          echo "5f29fbf7b42366afc4cbbe80a7e4fef54b55aa328978d1c45f6887a32c3b174c  cost-examnight-overlay-2026-12-20.zip" | sha256sum -c -
-          unzip -q -o cost-examnight-overlay-2026-12-20.zip -d site
-          grep -q "Cost__2.pdf" site/exam-night/cost-accounting/index.html
-          test -f "site/files/First Term/Cost Accounting/ExamNight/Cost__2.pdf"
-          test -f site/pages/d4b87d987ecd/p001.webp
-          test -f site/pages/d4b87d987ecd/p033.webp
-          grep -q "موريارتي المساعد الذكي" site/index.html
-      - name: Apply MIS exam mode (2026-12-20)
-        run: |
-          mkdir -p site/exams/mis
-          cp mis-exam-mode/Quiz_MIS_Full.html site/exams/mis/Quiz_MIS_Full.html
-          grep -q "function examPick" site/exams/mis/Quiz_MIS_Full.html
-          grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 مصطلح علمي" site/exams/mis/Quiz_MIS_Full.html
-          grep -q "غلطاتي" site/exams/mis/Quiz_MIS_Full.html
+          set -e
+          # ملف من كل مادة من الستة
+          test -s "site/files/First Term/Analysis and Design of Information Systems/Books/System Analysis and Design 2.pdf"
+          test -s "site/files/First Term/Cost Accounting/Books/Cost Accounting.pdf"
+          test -s "site/files/First Term/Financial Institutions BIS 2027/Books/Financial Institutions BIS 2027.pdf"
+          test -s "site/files/First Term/Fundamentals of Audit and Financial Control/Books/Fundamentals of Audit and Financial Control.pdf"
+          test -s "site/files/First Term/MIS Book - Dr. Dalia Samir/Books/MIS Book - Fully Highlighted.pdf"
+          test -n "$(find site/files -name '*BIS_091254.pdf' -size +100k -print -quit)"
+          # تسجيلات
+          test -s "site/files/Hidden/Cost/Cost Sec 1/Cost Sec 1.mp3"
+          test -s "site/files/Hidden/Cost/Cost Sec 7/Cost Sec 7.mp3"
+          test -s "site/files/Hidden/MIS/MIS Ch1/MIS1.mp3"
+          test "$(find site/files -name '*.mp3' | wc -l)" -ge 26
+          # كل الملفات المعروضة وصفحات العارض
+          test "$(find site/files -type f | wc -l)" -ge 172
+          test "$(find site/pages -name '*.webp' | wc -l)" -ge 3888
+          test -s site/pages/manifest.json
+          # أول وآخر صفحة عارض من فهرس الصفحات نفسه
+          python3 - <<'PYEOF'
+          import json, os, sys
+          man = json.load(open("site/pages/manifest.json"))
+          assert len(man) >= 107, len(man)
+          for name, info in man.items():
+              d, n = info["dir"], info["pages"]
+              for p in (1, n):
+                  f = f"site/pages/{d}/p{p:03d}.webp"
+                  assert os.path.getsize(f) > 500, f
+          print("viewer pages ok:", len(man), "documents")
+          PYEOF
+          # امتحانات فصول MIS والمصطلحات والمذكرة القصيرة
+          for f in Quiz_MIS_Ch1 Quiz_MIS_Ch2 Quiz_MIS_Ch3 Quiz_MIS_Ch4 Quiz_MIS_Ch5 Quiz_MIS_Ch6 Quiz_MIS_Terms Quiz_MIS_Full; do
+            test -s "site/exams/mis/$f.html"
+          done
+          test -s site/exams/sad/Quiz_SAD_Full.html
+          test -s site/exams/sad/Notes_SAD_Short.html
           grep -q "EXAM_MINS=120" site/exams/mis/Quiz_MIS_Full.html
-          grep -q "تخرج فعلًا؟" site/exams/mis/Quiz_MIS_Full.html
-      - name: Apply SAD exam mode (2026-12-20)
-        run: |
-          mkdir -p site/exams/sad
-          cp sad-exam-mode/Quiz_SAD_Full.html site/exams/sad/Quiz_SAD_Full.html
-          grep -q "function examPick" site/exams/sad/Quiz_SAD_Full.html
-          grep -q "20 اختيار من متعدد + 20 صح وغلط + 20 سؤال إجابة قصيرة" site/exams/sad/Quiz_SAD_Full.html
-          grep -q "إظهار الإجابة" site/exams/sad/Quiz_SAD_Full.html
-          grep -q "غلطاتي" site/exams/sad/Quiz_SAD_Full.html
           grep -q "EXAM_MINS=120" site/exams/sad/Quiz_SAD_Full.html
-          grep -q "تخرج فعلًا؟" site/exams/sad/Quiz_SAD_Full.html
-      - name: Apply mobile fixes overlay (2026-12-20)
-        run: |
-          echo "bf875a8f44c8a7857288c141fe46400a60b552ad3dd221f868afd195122a477b  mobile-fixes-overlay-2026-12-20.zip" | sha256sum -c -
-          unzip -q -o mobile-fixes-overlay-2026-12-20.zip -d site
-          grep -q "hero-visual{order:2" site/_next/static/chunks/1cxqjebau8b4o.css
-          grep -q "en-grid{grid-template-columns:1fr" site/_next/static/chunks/1cxqjebau8b4o.css
-          grep -q "bis-shell-v10" site/sw.js
-      - name: Apply global search overlay (2026-12-21)
-        run: |
-          cp -r search-overlay/. site/
-          grep -q "ابحث في كل حاجة" site/index.html
-          grep -q "bis-shell-v11" site/sw.js
-          grep -rl "bis-global-search" site/_next/static/chunks/ | grep -q .
-      - name: Apply UX overlay (2026-12-21)
-        run: |
-          echo "35a0631c1fbe0f536b5e517f03af5a98e78f21ae349b80919176af37cee2c581  ux-overlay-2026-12-21.zip" | sha256sum -c -
-          unzip -q -o ux-overlay-2026-12-21.zip -d site
-          grep -q "ابحث في كل حاجة" site/index.html
-          grep -q "غلطاتي" site/index.html
-          grep -q "bis-shell-v12" site/sw.js
-          grep -q "bottom-nav" site/subject/mis/index.html
-          grep -rl "fs-main mark" site/_next/static/chunks/ | grep -q .
-          grep -q "data-ui" site/viewer.html
-      - name: Apply Institutions exam-night overlay (2026-12-21)
-        run: |
-          echo "dc70cc18d8f8eb7f5e57dc156753b26f6eaae88f8b9ce7cb5b3a03f4debad42d  inst-examnight-overlay-2026-12-21.zip" | sha256sum -c -
-          unzip -q -o inst-examnight-overlay-2026-12-21.zip -d site
-          grep -q "ليلة الامتحان — كل الأسئلة محلولة" site/exam-night/financial-institutions/index.html
-          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Mid-term revision financial institutions.pdf"
-          test -f site/pages/32d106fa9ec6/p001.webp
-          test -f site/pages/32d106fa9ec6/p018.webp
-          grep -q "كل الأسئلة محلولة" site/search/financial-institutions.json
-          grep -q "كل الأسئلة محلولة" site/assistant/knowledge.json
-          grep -q "bis-shell-v13" site/sw.js
-          grep -q "ابحث في كل حاجة" site/index.html
-      - name: Apply Institutions exam-night additions overlay (2026-12-21)
-        run: |
-          echo "d19a4964ff367942ac2cf8417b8ef9058639e6dc49e0c3e2218e22927b6b5993  inst-examnight2-overlay-2026-12-21.zip" | sha256sum -c -
-          unzip -q -o inst-examnight2-overlay-2026-12-21.zip -d site
+          # ليلة امتحان المؤسسات الخمسة
+          EN="site/files/First Term/Financial Institutions BIS 2027/ExamNight"
+          test -s "$EN/Mid-term revision financial institutions.pdf"
+          test -s "$EN/Board buying securities.jpg"
+          test -s "$EN/Board selling securities.jpg"
+          test -s "$EN/Institutions Revision part 2.pdf"
+          test -s "$EN/Insurance companies revision.pdf"
           grep -q "سبورة شراء الأوراق المالية" site/exam-night/financial-institutions/index.html
-          grep -q "سبورة بيع الأوراق المالية" site/exam-night/financial-institutions/index.html
-          grep -q "مراجعة المؤسسات المالية — الجزء الثاني" site/exam-night/financial-institutions/index.html
           grep -q "مراجعة شركات التأمين" site/exam-night/financial-institutions/index.html
-          grep -q "ليلة الامتحان — كل الأسئلة محلولة" site/exam-night/financial-institutions/index.html
-          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Board buying securities.jpg"
-          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Board selling securities.jpg"
-          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Institutions Revision part 2.pdf"
-          test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Insurance companies revision.pdf"
-          test -f site/pages/83bf54ddbea3/p013.webp
-          test -f site/pages/adabab6945e6/p012.webp
-          grep -q "الجزء الثاني" site/search/financial-institutions.json
-          grep -q "شركات التأمين" site/assistant/knowledge.json
-          grep -q "bis-shell-v14" site/sw.js
+          # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
+          grep -rlq "mini-player" site/_next/static/chunks/
+          grep -rlq "break-even" site/_next/static/chunks/
+          grep -q "bis-shell-v15" site/sw.js
+          grep -q "ابحث في كل حاجة" site/index.html
+          grep -q "موريارتي المساعد الذكي" site/index.html
+          # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
+          total=$(du -smL site | cut -f1)
+          echo "site size MB: $total"
+          test "$total" -gt 700
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
