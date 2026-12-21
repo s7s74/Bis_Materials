@@ -35,8 +35,8 @@ jobs:
         with:
           sparse-checkout: |
             sad-book-end-overlay-2026-12-21.zip
-          mis-terms-flex-overlay-2026-12-21.zip
-            sparse-checkout-cone-mode: false
+            mis-terms-flex-overlay-2026-12-21.zip
+          sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
           curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1902387737459405/6uaxhqy8xc4v1wkwx7ku831w/part-00"
