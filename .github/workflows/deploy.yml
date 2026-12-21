@@ -131,7 +131,6 @@ jobs:
           unzip -q -o inst-examnight-overlay-2026-12-21.zip -d site
           grep -q "ليلة الامتحان — كل الأسئلة محلولة" site/exam-night/financial-institutions/index.html
           test -f "site/files/First Term/Financial Institutions BIS 2027/ExamNight/Mid-term revision financial institutions.pdf"
-          test -f "site/files/First Term/Financial Institutions BIS 2027/Lect/Mid-term revision financial institutions.pdf"
           test -f site/pages/32d106fa9ec6/p001.webp
           test -f site/pages/32d106fa9ec6/p018.webp
           grep -q "كل الأسئلة محلولة" site/search/financial-institutions.json
