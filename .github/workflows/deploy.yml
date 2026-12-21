@@ -30,6 +30,12 @@ jobs:
       # الحزمة كلها، فكان بيتنشر 15 ميجا إضافات بس بدل 880 ميجا.
       # روابط الأجزاء مؤقتة (48 ساعة من 2026-12-21 14:08 UTC)،
       # ولو انتهت النشر هيقع هنا بصوت عالي ومش هيتنشر موقع ناقص.
+      - name: Checkout terms overlay (before bundle download)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mis-terms-overlay-2026-12-21.zip
+          sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
           curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1902387737459405/6uaxhqy8xc4v1wkwx7ku831w/part-00"
@@ -56,6 +62,10 @@ jobs:
           echo "5cb6c09eb36b472ecc7bdaa2c7d128222003c10f80b94d6f7881c26d724d1035  site.zip" | sha256sum -c -
           mkdir site
           unzip -q site.zip -d site
+      - name: Apply MIS terms overlay (2026-12-21)
+        run: |
+          echo "fa64b9354b3fdc77c8543636cd4d12848d1e108a1e364f5e0e424ecdc025c636  mis-terms-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o mis-terms-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -e
@@ -72,7 +82,7 @@ jobs:
           test -s "site/files/Hidden/MIS/MIS Ch1/MIS1.mp3"
           test "$(find site/files -name '*.mp3' | wc -l)" -ge 26
           # كل الملفات المعروضة وصفحات العارض
-          test "$(find site/files -type f | wc -l)" -ge 172
+          test "$(find site/files -type f | wc -l)" -ge 173
           test "$(find site/pages -name '*.webp' | wc -l)" -ge 3888
           test -s site/pages/manifest.json
           # أول وآخر صفحة عارض من فهرس الصفحات نفسه
@@ -107,9 +117,15 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v15" site/sw.js
+          grep -q "bis-shell-v16" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
+          # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
+          grep -q "المصطلحات العلمية" site/exam-night/mis/index.html
+          test -s "site/files/First Term/MIS Book - Dr. Dalia Samir/ExamNight/المصطلحات العلمية.html"
+          ! grep -q "حسين" "site/files/First Term/MIS Book - Dr. Dalia Samir/ExamNight/المصطلحات العلمية.html"
+          grep -q "المصطلحات العلمية" site/search/mis.json
+          grep -q "المصطلحات العلمية" site/assistant/knowledge.json
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
