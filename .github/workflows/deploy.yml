@@ -35,7 +35,8 @@ jobs:
         with:
           sparse-checkout: |
             sad-book-end-overlay-2026-12-21.zip
-          sparse-checkout-cone-mode: false
+          mis-terms-flex-overlay-2026-12-21.zip
+            sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
           curl -fL --retry 3 -o part-00 "https://muse.ai/files/1495057943696331/1902387737459405/6uaxhqy8xc4v1wkwx7ku831w/part-00"
@@ -65,10 +66,12 @@ jobs:
       - name: Apply SAD book-end questions overlay (2026-12-21)
         run: |
           echo "a22df777c6e5beddc138f7817cfc8a23a82636ab4abeeaecf69d306b7dfc0e1f  sad-book-end-overlay-2026-12-21.zip" | sha256sum -c -
+          echo "4e04c53198b60ae5aa67064f3cd1142bab4ff5e7c5d00071924b1bb12d8f4b12  mis-terms-flex-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o mis-terms-flex-overlay-2026-12-21.zip -d site
           unzip -q -o sad-book-end-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
-          set -e
+          set -ex
           # ملف من كل مادة من الستة
           test -s "site/files/First Term/Analysis and Design of Information Systems/Books/System Analysis and Design 2.pdf"
           test -s "site/files/First Term/Cost Accounting/Books/Cost Accounting.pdf"
