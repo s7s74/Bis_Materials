@@ -32,6 +32,7 @@ jobs:
         with:
           sparse-checkout: |
             sad-book-end-overlay-2026-12-21.zip
+            sad-short-format-overlay-2026-12-21.zip
             mis-terms-flex-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
@@ -66,6 +67,10 @@ jobs:
           echo "4e04c53198b60ae5aa67064f3cd1142bab4ff5e7c5d00071924b1bb12d8f4b12  mis-terms-flex-overlay-2026-12-21.zip" | sha256sum -c -
           unzip -q -o mis-terms-flex-overlay-2026-12-21.zip -d site
           unzip -q -o sad-book-end-overlay-2026-12-21.zip -d site
+      - name: Apply SAD short-answer format overlay (2026-12-21)
+        run: |
+          echo "4987683fd86dbf5e1589ee75e628b1b440a32c13ccd3c09127ef741ae9eb59c5  sad-short-format-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o sad-short-format-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -151,6 +156,10 @@ jobs:
           assert len(know["questions"]) == 903, len(know["questions"])
           for s in (notes, quiz):
               assert not re.search(r"(?<![\u0600-\u06FF])حسين(?![\u0600-\u06FF])", s)
+          assert notes.count('class="en-ans"') == 108
+          assert notes.count('class="ar-exp"') == 108
+          assert all("ansEn" in q and "ansAr" in q for q in sa)
+          assert not any(re.search(r"[\u0600-\u06FF]", q["ansEn"]) for q in sa)
           print("SAD book-end ok: notes 108, SA 102, knowledge 903")
           PYEOF2
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
