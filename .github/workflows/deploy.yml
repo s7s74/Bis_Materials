@@ -30,11 +30,11 @@ jobs:
       # الحزمة كلها، فكان بيتنشر 15 ميجا إضافات بس بدل 880 ميجا.
       # روابط الأجزاء مؤقتة (48 ساعة من 2026-12-21 14:08 UTC)،
       # ولو انتهت النشر هيقع هنا بصوت عالي ومش هيتنشر موقع ناقص.
-      - name: Checkout terms overlay (before bundle download)
+      - name: Checkout SAD book-end overlay (before bundle download)
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            mis-terms-flex-overlay-2026-12-21.zip
+            sad-book-end-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
@@ -62,10 +62,10 @@ jobs:
           echo "5cb6c09eb36b472ecc7bdaa2c7d128222003c10f80b94d6f7881c26d724d1035  site.zip" | sha256sum -c -
           mkdir site
           unzip -q site.zip -d site
-      - name: Apply MIS terms flexible-answers overlay (2026-12-21)
+      - name: Apply SAD book-end questions overlay (2026-12-21)
         run: |
-          echo "4e04c53198b60ae5aa67064f3cd1142bab4ff5e7c5d00071924b1bb12d8f4b12  mis-terms-flex-overlay-2026-12-21.zip" | sha256sum -c -
-          unzip -q -o mis-terms-flex-overlay-2026-12-21.zip -d site
+          echo "a22df777c6e5beddc138f7817cfc8a23a82636ab4abeeaecf69d306b7dfc0e1f  sad-book-end-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o sad-book-end-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -e
@@ -117,7 +117,7 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v16" site/sw.js
+          grep -q "bis-shell-v17" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
@@ -130,6 +130,29 @@ jobs:
           grep -q "Write the term or its abbreviation" site/exams/mis/Quiz_MIS_Full.html
           grep -q "Write the term or its abbreviation" site/exams/mis/Quiz_MIS_Terms.html
           grep -q '"Management Information System", "MIS"' site/exams/mis/Quiz_MIS_Full.html
+          # أسئلة آخر فصول كتاب تحليل وتصميم النظم (2026-12-21)
+          grep -q "108 سؤال" site/exams/sad/Notes_SAD_Short.html
+          grep -q "What is Use Case Modeling?" site/exams/sad/Notes_SAD_Short.html
+          grep -q "What is acceptance testing?" site/exams/sad/Notes_SAD_Short.html
+          grep -q "What is acceptance testing?" site/exams/sad/Quiz_SAD_Full.html
+          grep -q "What is acceptance testing?" site/assistant/knowledge.json
+          grep -q "١٠٨ سؤال" site/exam-night/analysis-design/index.html
+          grep -q "١٠٢ إجابة قصيرة" site/exam-night/analysis-design/index.html
+          python3 - <<'PYEOF2'
+          import json, re
+          notes = open("site/exams/sad/Notes_SAD_Short.html", encoding="utf-8").read()
+          assert notes.count('<article class="card">') == 108, notes.count('<article class="card">')
+          quiz = open("site/exams/sad/Quiz_SAD_Full.html", encoding="utf-8").read()
+          i = quiz.index("const SA = ") + len("const SA = ")
+          sa, _ = json.JSONDecoder().raw_decode(quiz[i:])
+          assert len(sa) == 102, len(sa)
+          assert any(q["q"] == "What is acceptance testing?" for q in sa)
+          know = json.load(open("site/assistant/knowledge.json", encoding="utf-8"))
+          assert len(know["questions"]) == 903, len(know["questions"])
+          for s in (notes, quiz):
+              assert not re.search(r"(?<![\u0600-\u06FF])حسين(?![\u0600-\u06FF])", s)
+          print("SAD book-end ok: notes 108, SA 102, knowledge 903")
+          PYEOF2
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
