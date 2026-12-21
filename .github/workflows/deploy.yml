@@ -62,10 +62,10 @@ jobs:
           echo "5cb6c09eb36b472ecc7bdaa2c7d128222003c10f80b94d6f7881c26d724d1035  site.zip" | sha256sum -c -
           mkdir site
           unzip -q site.zip -d site
-      - name: Apply MIS terms overlay (2026-12-21)
+      - name: Apply MIS terms flexible-answers overlay (2026-12-21)
         run: |
-          echo "fa64b9354b3fdc77c8543636cd4d12848d1e108a1e364f5e0e424ecdc025c636  mis-terms-overlay-2026-12-21.zip" | sha256sum -c -
-          unzip -q -o mis-terms-overlay-2026-12-21.zip -d site
+          echo "4e04c53198b60ae5aa67064f3cd1142bab4ff5e7c5d00071924b1bb12d8f4b12  mis-terms-flex-overlay-2026-12-21.zip" | sha256sum -c -
+          unzip -q -o mis-terms-flex-overlay-2026-12-21.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -e
@@ -126,6 +126,10 @@ jobs:
           ! grep -q "حسين" "site/files/First Term/MIS Book - Dr. Dalia Samir/ExamNight/المصطلحات العلمية.html"
           grep -q "المصطلحات العلمية" site/search/mis.json
           grep -q "المصطلحات العلمية" site/assistant/knowledge.json
+          # مرونة إجابات المصطلحات: الاسم الكامل أو الاختصار
+          grep -q "Write the term or its abbreviation" site/exams/mis/Quiz_MIS_Full.html
+          grep -q "Write the term or its abbreviation" site/exams/mis/Quiz_MIS_Terms.html
+          grep -q '"Management Information System", "MIS"' site/exams/mis/Quiz_MIS_Full.html
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
