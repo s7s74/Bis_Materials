@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            mis-terms-overlay-2026-12-21.zip
+            mis-terms-flex-overlay-2026-12-21.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
