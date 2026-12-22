@@ -35,6 +35,7 @@ jobs:
             sad-short-format-overlay-2026-12-21.zip
             sad-new-questions-overlay-2026-12-21.zip
             mis-terms-flex-overlay-2026-12-21.zip
+            mis-v-vi-overlay-2026-12-22.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
@@ -76,6 +77,10 @@ jobs:
         run: |
           echo "25fa89596dd708fdb1f1f4fc34acce59e6717faaed752726544637f3bc8d01a8  sad-new-questions-overlay-2026-12-21.zip" | sha256sum -c -
           unzip -q -o sad-new-questions-overlay-2026-12-21.zip -d site
+      - name: Apply MIS V and VI overlay (2026-12-22)
+        run: |
+          echo "83e8f97c33248381a27a1b647d3f5a2f5fce7a6ed4ac82c33fa13e422c4c2054  mis-v-vi-overlay-2026-12-22.zip" | sha256sum -c -
+          unzip -q -o mis-v-vi-overlay-2026-12-22.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -92,14 +97,14 @@ jobs:
           test -s "site/files/Hidden/MIS/MIS Ch1/MIS1.mp3"
           test "$(find site/files -name '*.mp3' | wc -l)" -ge 26
           # كل الملفات المعروضة وصفحات العارض
-          test "$(find site/files -type f | wc -l)" -ge 173
-          test "$(find site/pages -name '*.webp' | wc -l)" -ge 3888
+          test "$(find site/files -type f | wc -l)" -ge 175
+          test "$(find site/pages -name '*.webp' | wc -l)" -ge 3906
           test -s site/pages/manifest.json
           # أول وآخر صفحة عارض من فهرس الصفحات نفسه
           python3 - <<'PYEOF'
           import json, os, sys
           man = json.load(open("site/pages/manifest.json"))
-          assert len(man) >= 107, len(man)
+          assert len(man) >= 109, len(man)
           for name, info in man.items():
               d, n = info["dir"], info["pages"]
               for p in (1, n):
@@ -127,7 +132,7 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v18" site/sw.js
+          grep -q "bis-shell-v19" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
@@ -171,6 +176,19 @@ jobs:
           assert not any(re.search(r"[\u0600-\u06FF]", q["ansEn"]) for q in sa)
           print("SAD book-end ok: notes 108, SA 102, knowledge 903")
           PYEOF2
+          # ملفات نظم المعلومات الجديدة (2026-12-22): الفصل الخامس والسادس
+          test -s "site/files/Hidden/MIS/MIS Ch5/MIS V.pdf"
+          test -s "site/files/Hidden/MIS/MIS Ch6/MIS VI.pdf"
+          grep -q "MIS V.pdf" site/subject/mis/index.html
+          grep -q "MIS VI.pdf" site/subject/mis/index.html
+          grep -q "MIS V.pdf" site/search/mis.json
+          grep -q "MIS VI.pdf" site/search/mis.json
+          grep -q "MIS V.pdf" site/assistant/knowledge.json
+          grep -q "MIS VI.pdf" site/assistant/knowledge.json
+          test -s site/pages/c6990176cfe2/p001.webp
+          test -s site/pages/c6990176cfe2/p010.webp
+          test -s site/pages/3a616331a1f5/p001.webp
+          test -s site/pages/3a616331a1f5/p008.webp
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
