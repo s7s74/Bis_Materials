@@ -37,6 +37,7 @@ jobs:
             mis-terms-flex-overlay-2026-12-21.zip
             mis-v-vi-overlay-2026-12-22.zip
             cost-midterm-overlay-2026-12-22.zip
+            cost-exams-overlay-2026-12-22.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
@@ -86,6 +87,10 @@ jobs:
         run: |
           echo "8f88ed7adceba8a1bb5b8626dec2f4dd5e4ce737e73ef082bd2f93421488d32d  cost-midterm-overlay-2026-12-22.zip" | sha256sum -c -
           unzip -q -o cost-midterm-overlay-2026-12-22.zip -d site
+      - name: Apply Cost exams overlay (2026-12-22)
+        run: |
+          echo "e310256752d23eb08283011825f04b5463efa4972f1c0d32896b04bdd5fdc052  cost-exams-overlay-2026-12-22.zip" | sha256sum -c -
+          unzip -q -o cost-exams-overlay-2026-12-22.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -102,14 +107,14 @@ jobs:
           test -s "site/files/Hidden/MIS/MIS Ch1/MIS1.mp3"
           test "$(find site/files -name '*.mp3' | wc -l)" -ge 26
           # كل الملفات المعروضة وصفحات العارض
-          test "$(find site/files -type f | wc -l)" -ge 175
-          test "$(find site/pages -name '*.webp' | wc -l)" -ge 3906
+          test "$(find site/files -type f | wc -l)" -ge 183
+          test "$(find site/pages -name '*.webp' | wc -l)" -ge 3929
           test -s site/pages/manifest.json
           # أول وآخر صفحة عارض من فهرس الصفحات نفسه
           python3 - <<'PYEOF'
           import json, os, sys
           man = json.load(open("site/pages/manifest.json"))
-          assert len(man) >= 109, len(man)
+          assert len(man) >= 112, len(man)
           for name, info in man.items():
               d, n = info["dir"], info["pages"]
               for p in (1, n):
@@ -137,7 +142,7 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v20" site/sw.js
+          grep -q "bis-shell-v21" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
@@ -201,6 +206,27 @@ jobs:
           grep -q "مراجعة ميد تيرم" site/assistant/knowledge.json
           test -s site/pages/d4b87d987ecd/p001.webp
           test -s site/pages/d4b87d987ecd/p033.webp
+          # سبورات وامتحانات التكاليف في ليلة الامتحان (2026-12-22)
+          EN="site/files/First Term/Cost Accounting/ExamNight"
+          test -s "$EN/Board exam 2026 part 1.jpg"
+          test -s "$EN/Board exam 2026 part 2.jpg"
+          test -s "$EN/Board exam 2025.jpg"
+          test -s "$EN/Board exam 2024.jpg"
+          test -s "$EN/Board midterm 2024 and 2023.jpg"
+          test -s "$EN/exam-1jan_model-3.pdf"
+          test -s "$EN/Final_Cost_Model_1_Jan._2024.pdf"
+          test -s "$EN/Final_Cost_Model_1_Jan._2025.pdf"
+          grep -q "سبورة حل امتحان ٢٠٢٦" site/exam-night/cost-accounting/index.html
+          grep -q "سبورة حل ميد امتحان ٢٠٢٤ و٢٠٢٣" site/exam-night/cost-accounting/index.html
+          grep -q "امتحان ميد تيرم يناير ٢٠٢٦" site/exam-night/cost-accounting/index.html
+          grep -q "امتحان فاينل يناير ٢٠٢٤" site/search/cost-accounting.json
+          grep -q "امتحان فاينل يناير ٢٠٢٥" site/assistant/knowledge.json
+          test -s site/pages/d3011fbdaf69/p001.webp
+          test -s site/pages/d3011fbdaf69/p006.webp
+          test -s site/pages/ee8e00999038/p001.webp
+          test -s site/pages/ee8e00999038/p009.webp
+          test -s site/pages/c55c4d8815f0/p001.webp
+          test -s site/pages/c55c4d8815f0/p008.webp
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
