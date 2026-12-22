@@ -36,6 +36,7 @@ jobs:
             sad-new-questions-overlay-2026-12-21.zip
             mis-terms-flex-overlay-2026-12-21.zip
             mis-v-vi-overlay-2026-12-22.zip
+            cost-midterm-overlay-2026-12-22.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
@@ -81,6 +82,10 @@ jobs:
         run: |
           echo "83e8f97c33248381a27a1b647d3f5a2f5fce7a6ed4ac82c33fa13e422c4c2054  mis-v-vi-overlay-2026-12-22.zip" | sha256sum -c -
           unzip -q -o mis-v-vi-overlay-2026-12-22.zip -d site
+      - name: Apply Cost midterm review overlay (2026-12-22)
+        run: |
+          echo "8f88ed7adceba8a1bb5b8626dec2f4dd5e4ce737e73ef082bd2f93421488d32d  cost-midterm-overlay-2026-12-22.zip" | sha256sum -c -
+          unzip -q -o cost-midterm-overlay-2026-12-22.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -132,7 +137,7 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v19" site/sw.js
+          grep -q "bis-shell-v20" site/sw.js
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
@@ -189,6 +194,13 @@ jobs:
           test -s site/pages/c6990176cfe2/p010.webp
           test -s site/pages/3a616331a1f5/p001.webp
           test -s site/pages/3a616331a1f5/p008.webp
+          # مراجعة ميد تيرم في ليلة امتحان التكاليف (2026-12-22)
+          test -s "site/files/First Term/Cost Accounting/ExamNight/Cost__2.pdf"
+          grep -q "مراجعة ميد تيرم" site/exam-night/cost-accounting/index.html
+          grep -q "مراجعة ميد تيرم" site/search/cost-accounting.json
+          grep -q "مراجعة ميد تيرم" site/assistant/knowledge.json
+          test -s site/pages/d4b87d987ecd/p001.webp
+          test -s site/pages/d4b87d987ecd/p033.webp
           # الحجم الكلي: الحزمة الناقصة كانت 15 ميجا، الكاملة فوق 700
           total=$(du -smL site | cut -f1)
           echo "site size MB: $total"
