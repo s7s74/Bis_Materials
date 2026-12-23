@@ -38,6 +38,7 @@ jobs:
             mis-v-vi-overlay-2026-12-22.zip
             cost-midterm-overlay-2026-12-22.zip
             cost-exams-overlay-2026-12-22.zip
+            complaints-adminforge-overlay-2026-12-23.zip
           sparse-checkout-cone-mode: false
       - name: Download complete site bundle
         run: |
@@ -91,6 +92,10 @@ jobs:
         run: |
           echo "e310256752d23eb08283011825f04b5463efa4972f1c0d32896b04bdd5fdc052  cost-exams-overlay-2026-12-22.zip" | sha256sum -c -
           unzip -q -o cost-exams-overlay-2026-12-22.zip -d site
+      - name: Apply complaints adminforge overlay (2026-12-23)
+        run: |
+          echo "ccf16f9b2013d24e8f9cc2942ef0a2b9428d683c84966e375a7d44f10ab5c154  complaints-adminforge-overlay-2026-12-23.zip" | sha256sum -c -
+          unzip -q -o complaints-adminforge-overlay-2026-12-23.zip -d site
       - name: Verify bundle is complete (fail if anything is missing)
         run: |
           set -ex
@@ -142,7 +147,8 @@ jobs:
           # إصلاحات 2026-12-21: مشغّل ثابت + مرادفات بحث + كاش جديد
           grep -rlq "mini-player" site/_next/static/chunks/
           grep -rlq "break-even" site/_next/static/chunks/
-          grep -q "bis-shell-v21" site/sw.js
+          grep -q "bis-shell-v22" site/sw.js
+          grep -rlq "ntfy.adminforge.de" site/_next/static/chunks/
           grep -q "ابحث في كل حاجة" site/index.html
           grep -q "موريارتي المساعد الذكي" site/index.html
           # المصطلحات العلمية في ليلة امتحان نظم المعلومات + إجابات نضيفة
